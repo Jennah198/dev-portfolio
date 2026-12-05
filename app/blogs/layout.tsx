@@ -30,7 +30,7 @@ export default function BlogLayout({ children }: { children: React.ReactNode }) 
         <div id="top" />
         {children}
       </main>
-      <Footer rss={`${blog.path}/rss.xml`} />
+      <Footer rss={`${blog.path}/subscribe`} />
     </div>
   );
 }

@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.4,
     })),
     { url: `${blogUrl}/about`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
+    { url: `${blogUrl}/subscribe`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${site.url}/cv.md`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
   ];
 }
