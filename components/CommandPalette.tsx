@@ -2,16 +2,19 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, Copy, ExternalLink, FileText, Keyboard, Moon, Palette, Printer, Search } from "lucide-react";
+import { ArrowRight, BookOpen, Copy, ExternalLink, FileText, Keyboard, Moon, NotebookPen, Palette, Printer, Search } from "lucide-react";
 import { isTodo, sections, site, socials } from "@/lib/data";
 import { OPEN_PALETTE_EVENT, useThemeToggle } from "@/components/Navbar";
 import { nextAccent } from "@/components/AccentSwatch";
 import { cn } from "@/lib/utils";
+import { blog } from "@/lib/blog-config";
 
 type Action = {
   id: string;
   label: string;
-  group: "Go to" | "Actions" | "Links";
+  group: "Go to" | "Writing" | "Actions" | "Links";
+  /** Extra words to match on (a post's description and tags). */
+  keywords?: string;
   hint?: string;
   icon: React.ComponentType<{ className?: string }>;
   run: () => void;
@@ -23,7 +26,9 @@ const openHelp = () => (document.getElementById("shortcuts-dialog") as HTMLDialo
 const isTyping = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName));
 
-export default function CommandPalette() {
+export type PalettePost = { slug: string; title: string; keywords: string };
+
+export default function CommandPalette({ posts = [] }: { posts?: PalettePost[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const toggleTheme = useThemeToggle();
@@ -57,6 +62,15 @@ export default function CommandPalette() {
         hint: s.key.toUpperCase(),
         icon: ArrowRight,
         run: () => goTo(s.id),
+      })),
+      { id: "go-blog", label: `Blog · ${blog.name}`, group: "Go to", hint: "B", icon: NotebookPen, run: () => router.push(blog.path) },
+      ...posts.map<Action>((p) => ({
+        id: `post-${p.slug}`,
+        label: p.title,
+        group: "Writing",
+        keywords: p.keywords,
+        icon: BookOpen,
+        run: () => router.push(`${blog.path}/${p.slug}`),
       })),
       { id: "theme", label: "Toggle dark mode", group: "Actions", hint: "T", icon: Moon, run: toggleTheme },
       { id: "accent", label: "Change accent colour", group: "Actions", icon: Palette, run: nextAccent },
@@ -102,9 +116,15 @@ export default function CommandPalette() {
           run: () => window.open(s.href, "_blank", "noopener,noreferrer"),
         })),
     ];
-  }, [pathname, router, toggleTheme]);
+  }, [pathname, posts, router, toggleTheme]);
 
-  const results = actions.filter((a) => a.label.toLowerCase().includes(query.trim().toLowerCase()));
+  const q = query.trim().toLowerCase();
+  // With an empty query, list only the five newest posts so the palette stays short.
+  const results = actions.filter((a, i, all) =>
+    q
+      ? `${a.label} ${a.keywords ?? ""}`.toLowerCase().includes(q)
+      : a.group !== "Writing" || all.filter((b) => b.group === "Writing").indexOf(a) < 5
+  );
 
   function openPalette() {
     help.current?.close();
@@ -157,7 +177,7 @@ export default function CommandPalette() {
     };
   }, [actions]);
 
-  const groups = (["Go to", "Actions", "Links"] as const)
+  const groups = (["Go to", "Writing", "Actions", "Links"] as const)
     .map((g) => ({ g, items: results.filter((r) => r.group === g) }))
     .filter((x) => x.items.length > 0);
 
@@ -249,6 +269,7 @@ export default function CommandPalette() {
             ["⌘ K / Ctrl K", "Command palette"],
             ["/", "Command palette"],
             ...sections.map((s) => [s.key.toUpperCase(), `Go to ${s.label}`]),
+            ["B", "Go to the blog"],
             ["T", "Toggle dark mode"],
             ["R", "Open résumé"],
             ["?", "This help"],

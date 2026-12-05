@@ -7,6 +7,7 @@ import HowIWork from "@/components/HowIWork";
 import Skills from "@/components/Skills";
 import Education from "@/components/Education";
 import AwardsSection from "@/components/AwardsSection";
+import LatestWriting from "@/components/LatestWriting";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import PrintCV from "@/components/PrintCV";
@@ -26,6 +27,7 @@ export default function Home() {
         <Skills />
         <Education />
         <AwardsSection />
+        <LatestWriting />
         <Contact />
       </main>
       <Footer />

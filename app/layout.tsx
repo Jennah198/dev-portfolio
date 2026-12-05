@@ -8,6 +8,7 @@ import Cursor from "@/components/Cursor";
 import { accentScript } from "@/components/AccentSwatch";
 import CommandPalette from "@/components/CommandPalette";
 import { education, site, socials, twitterHandle } from "@/lib/data";
+import { getPosts } from "@/lib/blog";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -94,7 +95,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <MoltenMetal />
           <CursorGrid />
           {children}
-          <CommandPalette />
+          <CommandPalette
+            posts={getPosts().map((p) => ({ slug: p.slug, title: p.title, keywords: `${p.description} ${p.tags.join(" ")}` }))}
+          />
           <Cursor />
         </ThemeProvider>
       </body>
