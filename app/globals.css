@@ -189,6 +189,7 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-reading: var(--font-newsreader), ui-serif, Georgia, serif;
 
   /* Fluid type scale */
   --text-display: clamp(2.75rem, 1.4rem + 5.6vw, 6rem);
@@ -576,4 +577,242 @@ html.has-cursor:has(dialog[open]) * {
 }
 html:has(dialog[open]) .cursor {
   display: none;
+}
+
+/* =========================================================
+   Blog (/blogs): the Notebook. Same palette and controls as the
+   portfolio; a text serif and a calmer page for reading.
+   ========================================================= */
+
+/* Articles drop the drifting glow and cursor grid so nothing moves behind the text. */
+body:has([data-reading]) [data-decorative]:not(.cursor) {
+  display: none;
+}
+
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 2px;
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  background: linear-gradient(90deg, var(--rose), var(--lilac));
+}
+
+.prose-notebook {
+  /* The font variable is set on the blog wrapper (app/blogs/layout.tsx), so reference it here, not via :root. */
+  font-family: var(--font-newsreader), ui-serif, Georgia, serif;
+  font-size: clamp(1.125rem, 1.06rem + 0.3vw, 1.3rem);
+  line-height: 1.72;
+  color: color-mix(in srgb, var(--foreground) 90%, var(--muted-foreground));
+  font-optical-sizing: auto;
+  overflow-wrap: break-word;
+}
+.prose-notebook > * + * {
+  margin-top: 1.25em;
+}
+.prose-notebook > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.1em 0 0;
+  font-family: var(--font-serif);
+  font-size: 3.4em;
+  line-height: 0.82;
+  color: var(--accent-text);
+}
+.prose-notebook :is(h2, h3) {
+  position: relative;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+  scroll-margin-top: 6.5rem;
+}
+.prose-notebook h2 {
+  margin-top: 2.2em;
+  font-size: var(--text-h3);
+  line-height: 1.15;
+  font-size: clamp(1.7rem, 1.4rem + 1.1vw, 2.25rem);
+}
+.prose-notebook h3 {
+  margin-top: 1.8em;
+  font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.6rem);
+  line-height: 1.2;
+}
+.prose-notebook :is(h2, h3) + * {
+  margin-top: 0.6em;
+}
+.heading-anchor {
+  position: absolute;
+  left: -1.1em;
+  color: var(--accent-text);
+  opacity: 0;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.prose-notebook :is(h2, h3):hover .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: 1;
+}
+.prose-notebook a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent-text) 55%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 0.2s;
+}
+.prose-notebook a:hover {
+  text-decoration-color: var(--accent-text);
+}
+.prose-notebook :is(strong, b) {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.prose-notebook :is(ul, ol) {
+  padding-left: 1.3em;
+}
+.prose-notebook ul {
+  list-style: disc;
+}
+.prose-notebook ol {
+  list-style: decimal;
+}
+.prose-notebook li + li {
+  margin-top: 0.4em;
+}
+.prose-notebook li::marker {
+  color: var(--accent-text);
+}
+.prose-notebook blockquote {
+  border-left: 2px solid var(--lilac);
+  padding-left: 1.2em;
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+.prose-notebook hr {
+  margin: 2.5em auto;
+  width: 30%;
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary-200), var(--lilac), transparent);
+}
+.prose-notebook :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+}
+.prose-notebook pre {
+  overflow-x: auto;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+/* rehype-pretty-code: light and dark token colours as CSS variables. */
+.prose-notebook pre code span {
+  color: var(--shiki-light);
+}
+.dark .prose-notebook pre code span {
+  color: var(--shiki-dark);
+}
+.prose-notebook figure {
+  margin-block: 2em;
+}
+.prose-notebook :is(figure img, p > img) {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.prose-notebook figcaption {
+  margin-top: 0.6rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+.prose-notebook table {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+.prose-notebook :is(th, td) {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.prose-notebook th {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.prose-notebook .footnotes {
+  margin-top: 3em;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--border);
+  font-size: 0.9em;
+  color: var(--muted-foreground);
+}
+.prose-notebook .footnotes h2 {
+  margin-top: 0;
+  font-size: 1rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.callout {
+  margin-block: 1.8em;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary-400);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.callout[data-kind="tip"] {
+  border-left-color: var(--success);
+}
+.callout[data-kind="unfinished"] {
+  border-left-style: dashed;
+  border-left-color: var(--lilac);
+  background: var(--lilac-soft);
+}
+.callout-title {
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.callout-body > * + * {
+  margin-top: 0.6em;
+}
+
+/* Printing an article prints the article (the portfolio prints the CV instead). */
+@media print {
+  body:has(.blog) > .blog,
+  body:has(.blog) > .blog main {
+    display: block !important;
+  }
+  .blog header,
+  .blog footer,
+  .blog [data-print-hide] {
+    display: none !important;
+  }
+  .blog .prose-notebook {
+    font-size: 11pt;
+    color: #111;
+  }
 }

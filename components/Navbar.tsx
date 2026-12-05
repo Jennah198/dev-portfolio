@@ -2,9 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
-import { Menu, X, Sun, Moon, FileText, Command, Send } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X, Sun, Moon, FileText, Command, Send, ArrowUpLeft } from "lucide-react";
 import AccentSwatch from "@/components/AccentSwatch";
 import { sections, site } from "@/lib/data";
+import { blog } from "@/lib/blog-config";
 import { cn } from "@/lib/utils";
 
 export const OPEN_PALETTE_EVENT = "open-command-palette";
@@ -25,7 +28,20 @@ export function useThemeToggle() {
   }, [resolvedTheme, setTheme]);
 }
 
-export default function Navbar({ home = true }: { home?: boolean }) {
+const blogLinks = [
+  { href: blog.path, label: "Writing" },
+  { href: `${blog.path}/archive`, label: "Archive" },
+  { href: `${blog.path}/topics`, label: "Topics" },
+  { href: `${blog.path}/about`, label: "About" },
+];
+
+/**
+ * The site header. `variant="blog"` keeps the same box, controls and palette
+ * but swaps the section links for the blog's own pages.
+ */
+export default function Navbar({ home = true, variant = "portfolio" }: { home?: boolean; variant?: "portfolio" | "blog" }) {
+  const isBlog = variant === "blog";
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
@@ -41,7 +57,7 @@ export default function Navbar({ home = true }: { home?: boolean }) {
 
   // Active section: the last section whose top has passed the upper third of the viewport.
   useEffect(() => {
-    if (!home) return;
+    if (!home || isBlog) return;
     const els = sections
       .map((s) => document.getElementById(s.id))
       .filter((el): el is HTMLElement => el !== null);
@@ -55,7 +71,7 @@ export default function Navbar({ home = true }: { home?: boolean }) {
     );
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [home]);
+  }, [home, isBlog]);
 
   useEffect(() => {
     if (!open) return;
@@ -71,6 +87,16 @@ export default function Navbar({ home = true }: { home?: boolean }) {
 
   const href = (id: string) => (home ? `#${id}` : `/#${id}`);
 
+  const links: { href: string; label: string; current: boolean }[] = isBlog
+    ? blogLinks.map((l) => ({
+        ...l,
+        current: l.href === blog.path ? pathname === blog.path : pathname.startsWith(l.href),
+      }))
+    : [
+        ...sections.map((s) => ({ href: href(s.id), label: s.label, current: active === s.id })),
+        { href: blog.path, label: "Blog", current: false },
+      ];
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
       <nav
@@ -83,8 +109,8 @@ export default function Navbar({ home = true }: { home?: boolean }) {
         )}
       >
         <div className="flex items-center justify-between gap-4">
-          <a
-            href={home ? "#top" : "/"}
+          <Link
+            href={isBlog ? blog.path : home ? "#top" : "/"}
             className="flex items-center gap-2.5 text-foreground"
             onClick={() => setOpen(false)}
           >
@@ -94,33 +120,21 @@ export default function Navbar({ home = true }: { home?: boolean }) {
             >
               NW
             </span>
-            <span className="font-serif text-[1.3rem] leading-none tracking-tight">
-              Nezira <span className="italic text-accent-text">Worku</span>
-            </span>
-          </a>
+            {isBlog ? (
+              <span className="font-serif text-[1.3rem] leading-none tracking-tight">
+                Nezira&apos;s <span className="italic text-accent-text">{blog.name}</span>
+              </span>
+            ) : (
+              <span className="font-serif text-[1.3rem] leading-none tracking-tight">
+                Nezira <span className="italic text-accent-text">Worku</span>
+              </span>
+            )}
+          </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">
-            {sections.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={href(s.id)}
-                  aria-current={active === s.id ? "true" : undefined}
-                  className={cn(
-                    "relative rounded-md px-3 py-2 text-sm transition-colors",
-                    active === s.id
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {s.label}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-rose to-lilac transition-opacity duration-300",
-                      active === s.id ? "opacity-100" : "opacity-0"
-                    )}
-                  />
-                </a>
+            {links.map((l) => (
+              <li key={l.href}>
+                <NavLink {...l} />
               </li>
             ))}
           </ul>
@@ -148,13 +162,23 @@ export default function Navbar({ home = true }: { home?: boolean }) {
 
             <AccentSwatch className="flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card/60 transition-colors hover:border-primary-300" />
 
-            <a
-              href={href("contact")}
-              className="hidden h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.18)] transition-colors hover:bg-primary-600 sm:inline-flex"
-            >
-              <Send className="h-4 w-4" aria-hidden="true" />
-              Contact me
-            </a>
+{isBlog ? (
+              <Link
+                href="/"
+                className="hidden h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.18)] transition-colors hover:bg-primary-600 sm:inline-flex"
+              >
+                <ArrowUpLeft className="h-4 w-4" aria-hidden="true" />
+                Portfolio
+              </Link>
+            ) : (
+              <a
+                href={href("contact")}
+                className="hidden h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.18)] transition-colors hover:bg-primary-600 sm:inline-flex"
+              >
+                <Send className="h-4 w-4" aria-hidden="true" />
+                Contact me
+              </a>
+            )}
 
             <button
               ref={menuButton}
@@ -176,32 +200,65 @@ export default function Navbar({ home = true }: { home?: boolean }) {
           className="lg:hidden"
         >
           <ul className="mt-3 grid gap-1 border-t border-border/70 pt-3">
-            {sections.map((s) => (
-              <li key={s.id}>
-                <a
-                  href={href(s.id)}
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
                   onClick={() => setOpen(false)}
+                  aria-current={l.current ? "page" : undefined}
                   className="flex items-center justify-between rounded-md px-3 py-3 text-base text-foreground hover:bg-lilac-soft"
                 >
-                  {s.label}
-                  {active === s.id && <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />}
-                </a>
+                  {l.label}
+                  {l.current && <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />}
+                </Link>
               </li>
             ))}
             <li>
-              <a
-                href={site.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 flex items-center justify-center gap-2 rounded-md bg-primary px-3 py-3 text-base font-medium text-primary-foreground"
-              >
-                <FileText className="h-4 w-4" aria-hidden="true" />
-                Résumé
-              </a>
+              {isBlog ? (
+                <Link
+                  href="/"
+                  className="mt-2 flex items-center justify-center gap-2 rounded-md bg-primary px-3 py-3 text-base font-medium text-primary-foreground"
+                >
+                  <ArrowUpLeft className="h-4 w-4" aria-hidden="true" />
+                  Back to portfolio
+                </Link>
+              ) : (
+                <a
+                  href={site.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 flex items-center justify-center gap-2 rounded-md bg-primary px-3 py-3 text-base font-medium text-primary-foreground"
+                >
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  Résumé
+                </a>
+              )}
             </li>
           </ul>
         </div>
       </nav>
     </header>
+  );
+}
+
+function NavLink({ href, label, current }: { href: string; label: string; current: boolean }) {
+  return (
+    <Link
+      href={href}
+      aria-current={current ? "page" : undefined}
+      className={cn(
+        "relative rounded-md px-3 py-2 text-sm transition-colors",
+        current ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+      )}
+    >
+      {label}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-rose to-lilac transition-opacity duration-300",
+          current ? "opacity-100" : "opacity-0"
+        )}
+      />
+    </Link>
   );
 }
