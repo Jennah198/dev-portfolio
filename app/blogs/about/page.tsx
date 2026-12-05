@@ -19,8 +19,11 @@ const chapters: { title: string; paragraphs: string[] }[] = [
   {
     title: "Who I am",
     paragraphs: [
-      "I'm Nezira, a Software Engineering student and product builder in Addis Ababa.",
-      "TODO(nezira): a few sentences about yourself that aren't on your CV.",
+      "I'm Nezira, a Software Engineering student, product builder, and an endlessly curious person based in Addis Ababa, Ethiopia.",
+      "I enjoy building things, exploring ideas, asking questions, and occasionally going down research rabbit holes I never planned to enter. My interests stretch across technology, entrepreneurship, business, history, philosophy, human behaviour, and faith. I find it fascinating how seemingly unrelated things connect and how much there is to understand about the world.",
+      "I'm someone who likes doing hard things, figuring things out along the way, and learning through experience. I have more ideas than I can probably keep up with, more interests than I can fit into a single introduction, and a genuine appreciation for people who think deeply and see the world differently.",
+      "I'm still figuring out many things, and I think that's part of the fun.",
+      "This notebook is one way of keeping track of that journey.",
     ],
   },
   {

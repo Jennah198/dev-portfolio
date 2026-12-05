@@ -5,56 +5,60 @@ export const blog = {
   path: "/blogs",
   tagline: "A personal archive of thoughts, experiences, knowledge, questions, and discoveries.",
   intro:
-    "Things I'm learning, building, reading and wondering about: software, business, faith, history, society, and whatever else catches my attention along the way.",
+    "A little corner of the internet for my many interests and wandering thoughts. Here, I document things I'm learning, ideas I'm exploring, things I'm building, books I'm reading, questions I'm asking, and perspectives I'm developing. From software and entrepreneurship to faith, history, philosophy, society, and the occasional unexpected rabbit hole.",
   principle: "A place that gives my thoughts room to exist without forcing them into a particular niche or format.",
 } as const;
 
 export type Topic = { slug: string; name: string; blurb: string };
 
+/** Topic slugs are used in post frontmatter and URLs; names and blurbs are Nezira's words. */
 export const topics: Topic[] = [
   {
     slug: "technology",
     name: "Technology & Building",
-    blurb: "Software engineering, programming, AI, developer tools, experiments, and lessons from building products.",
+    blurb:
+      "From writing code and exploring AI to building products, experimenting with tools, solving problems, and documenting the lessons that come with making things.",
   },
   {
     slug: "business",
     name: "Business & Entrepreneurship",
-    blurb: "Startups, marketing, business models, product development, and observations from the market.",
+    blurb:
+      "Ideas, startups, marketing, products, business models, market research, and observations about how people turn problems into opportunities.",
   },
   {
     slug: "faith",
     name: "Faith & Reflection",
-    blurb: "Islamic learning, purpose, discipline, spirituality, and questions about life.",
+    blurb:
+      "Islamic learning, questions about purpose, spiritual growth, discipline, and reflections on trying to live a life guided by faith and meaning.",
   },
   {
     slug: "society",
     name: "People & Society",
-    blurb: "History, politics, economics, philosophy, culture, and how people behave.",
+    blurb:
+      "History, politics, economics, philosophy, culture, human behaviour, and the fascinating ways people and societies shape the world around them.",
   },
   {
     slug: "life",
     name: "Life & Personal Notes",
-    blurb: "Experiences, ambitions, struggles, lessons, and everyday reflections.",
+    blurb:
+      "Personal experiences, unfinished thoughts, ambitions, lessons, unexpected encounters, struggles, and the little things that sometimes deserve more thought than we give them.",
   },
   {
     slug: "learning",
     name: "Learning & Discoveries",
-    blurb: "Books, research, new skills, experiments, and fascinating things found along the way.",
+    blurb:
+      "Books, new skills, interesting concepts, research rabbit holes, unfamiliar subjects, and things I discover that make me say, \u201cWait, I need to learn more about this.\u201d",
   },
 ];
 
 export const topicBySlug = (slug: string) => topics.find((t) => t.slug === slug);
 
-/**
- * "Currently exploring" on the blog home. Each item is shown as written;
- * `TODO(nezira): …` items appear only in development (see components/TodoNote.tsx).
- */
+/** "Currently exploring" on the blog home. Replace a value with the specific book, skill or idea when you like. */
 export const nowExploring: { label: string; value: string }[] = [
-  { label: "Reading", value: "TODO(nezira): the book you're reading right now" },
-  { label: "Learning", value: "TODO(nezira): a skill or subject you're currently learning" },
-  { label: "Building", value: "TODO(nezira): a project or experiment you're working on" },
-  { label: "Thinking about", value: "TODO(nezira): a question that's been on your mind" },
+  { label: "Reading", value: "Books, articles, and other things I'm currently spending time with." },
+  { label: "Learning", value: "Skills, subjects, and concepts I'm trying to understand or get better at." },
+  { label: "Building", value: "Projects, experiments, and ideas currently taking shape." },
+  { label: "Thinking about", value: "Questions, observations, and ideas that have been living rent-free in my head lately." },
 ];
 
 export const formatDate = (date: string, style: "long" | "short" = "long") =>

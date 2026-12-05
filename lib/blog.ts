@@ -55,7 +55,7 @@ export type PostSummary = Pick<
 
 const CONTENT_DIR = join(process.cwd(), "content/blog");
 // Static routes under /blogs that a post slug must not shadow.
-const RESERVED = new Set(["archive", "about", "topics", "rss.xml", "opengraph-image", "twitter-image"]);
+const RESERVED = new Set(["archive", "about", "topics", "subscribe", "rss.xml", "opengraph-image", "twitter-image"]);
 const isDev = process.env.NODE_ENV !== "production";
 
 /** Markdown/MDX source to plain text, good enough for word counts and search. */

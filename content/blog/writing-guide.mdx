@@ -1,0 +1,93 @@
+---
+title: Writing guide
+subtitle: How to write and format a post. Only visible while developing.
+description: How to write, format and publish a post in the notebook, from frontmatter to footnotes.
+date: 2026-12-05
+topics: [technology]
+tags: [writing, mdx, guide]
+format: Guide
+draft: true
+---
+
+Every post is a single `.mdx` file in `content/blog/`. The file name becomes the address, so `content/blog/on-patience.mdx` is published at `/blogs/on-patience`. Write in Markdown, commit, push, and the site rebuilds.
+
+## The frontmatter
+
+The block between the `---` lines at the top describes the post. Only `title` and `date` are required.
+
+```yaml
+---
+title: On patience            # required
+subtitle: Optional line under the title
+description: One or two sentences for search engines and link previews.
+date: 2026-12-05              # required, YYYY-MM-DD
+updated: 2026-12-20           # optional, shows "Updated …"
+topics: [faith, life]         # any of: technology, business, faith, society, life, learning
+tags: [ramadan, habits]       # free-form, lowercase
+format: Essay                 # free label: Essay, Tutorial, Note, Review…
+featured: true                # pin to the top of the blog home
+pinned: true                  # list under "Start here"
+draft: true                   # visible in `npm run dev` only
+toc: false                    # force the table of contents on or off
+---
+```
+
+A post dated in the future stays hidden until the site is rebuilt after that date. That's a simple way to schedule something.
+
+## Writing
+
+Plain Markdown works: **bold**, *italic*, [links](/), lists, quotes, tables and footnotes.[^1]
+
+> A quote looks like this. Good for something you read that stuck with you.
+
+### Asides
+
+Use a callout for something that sits beside the main text:
+
+<Callout kind="unfinished">
+  I haven't completely figured this out yet. That's allowed here.
+</Callout>
+
+<Callout kind="tip" title="Small tip">
+  Kinds are `note` (default), `tip` and `unfinished`.
+</Callout>
+
+### Images
+
+Put images in `public/blog/<post-name>/` and use `<Figure>` so they're resized for each screen:
+
+```mdx
+<Figure
+  src="/blog/on-patience/desk.webp"
+  alt="What's actually in the picture"
+  width={1600}
+  height={900}
+  caption="Optional caption."
+/>
+```
+
+A cover image goes in the frontmatter as `cover: { src: /blog/on-patience/cover.webp, alt: "…", width: 1600, height: 900 }`.
+
+### Code
+
+Code blocks are highlighted for light and dark mode:
+
+```ts
+export function readingTime(words: number) {
+  return Math.max(1, Math.round(words / 220));
+}
+```
+
+## What happens automatically
+
+- Reading time, the table of contents (for posts with three or more sections), and related posts.
+- A share image with the title, plus SEO and social-card tags.
+- The sitemap, the RSS feed at `/blogs/rss.xml`, the archive search, and the ⌘K palette.
+
+## Publishing checklist
+
+1. Remove `draft: true`.
+2. Check the post in `npm run dev`.
+3. Commit and push.
+
+[^1]: Footnotes collect at the bottom like this one.

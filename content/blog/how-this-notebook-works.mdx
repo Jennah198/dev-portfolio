@@ -1,94 +1,41 @@
 ---
 title: How this notebook works
-subtitle: A writing guide for future me. Delete the draft line when you're ready to publish something real.
-description: How to write, format and publish a post in the notebook, from frontmatter to footnotes.
+description: A little introduction to this space, why I started it, what I write about, and why I decided to keep a record of the things that make me curious.
 date: 2026-12-05
-topics: [technology]
-tags: [writing, mdx, guide]
-format: Guide
+topics: [life, learning]
+tags: [introduction]
+format: Introduction
 featured: true
-draft: true
+pinned: true
 ---
 
-Every post is a single `.mdx` file in `content/blog/`. The file name becomes the address, so `content/blog/on-patience.mdx` is published at `/blogs/on-patience`. Write in Markdown, commit, push, and the site rebuilds.
+Hey, I'm Nezira. I'm a Software Engineering student, product builder, and curious human based in Addis Ababa, Ethiopia.
 
-## The frontmatter
+I enjoy building things, exploring ideas, asking questions, and occasionally going down research rabbit holes I never planned to enter. I find it fascinating how seemingly unrelated things connect and how much there is to understand about the world.
 
-The block between the `---` lines at the top describes the post. Only `title` and `date` are required.
+## Why this notebook exists
 
-```yaml
----
-title: On patience            # required
-subtitle: Optional line under the title
-description: One or two sentences for search engines and link previews.
-date: 2026-12-05              # required, YYYY-MM-DD
-updated: 2026-12-20           # optional, shows "Updated …"
-topics: [faith, life]         # any of: technology, business, faith, society, life, learning
-tags: [ramadan, habits]       # free-form, lowercase
-format: Essay                 # free label: Essay, Tutorial, Note, Review…
-featured: true                # pin to the top of the blog home
-pinned: true                  # list under "Start here"
-draft: true                   # visible in `npm run dev` only
-toc: false                    # force the table of contents on or off
----
-```
+I don't claim to have everything figured out. I'm learning, experimenting, changing my mind, and collecting experiences as I go.
 
-A post dated in the future stays hidden until the site is rebuilt after that date. That's a simple way to schedule something.
+This notebook is my attempt to document some of that journey, one thought, discovery, and experience at a time. It's a little corner of the internet for my many interests and wandering thoughts.
 
-## Writing
+## What I write about
 
-Plain Markdown works: **bold**, *italic*, [links](/), lists, quotes, tables and footnotes.[^1]
+I have never been particularly good at sticking to one interest. Fortunately, this notebook doesn't require me to.
 
-> A quote looks like this. Good for something you read that stuck with you.
+- **Technology & Building:** from writing code and exploring AI to building products, experimenting with tools, solving problems, and documenting the lessons that come with making things.
+- **Business & Entrepreneurship:** ideas, startups, marketing, products, business models, market research, and observations about how people turn problems into opportunities.
+- **Faith & Reflection:** Islamic learning, questions about purpose, spiritual growth, discipline, and reflections on trying to live a life guided by faith and meaning.
+- **People & Society:** history, politics, economics, philosophy, culture, human behaviour, and the fascinating ways people and societies shape the world around them.
+- **Life & Personal Notes:** personal experiences, unfinished thoughts, ambitions, lessons, unexpected encounters, struggles, and the little things that sometimes deserve more thought than we give them.
+- **Learning & Discoveries:** books, new skills, interesting concepts, research rabbit holes, unfamiliar subjects, and things I discover that make me say, "Wait, I need to learn more about this."
 
-### Asides
+## What you'll find here
 
-Use a callout for something that sits beside the main text:
+Some posts are long reads. Some are quick notes. Some are ideas I'm still figuring out.
 
-<Callout kind="unfinished">
-  I haven't completely figured this out yet. That's allowed here.
-</Callout>
+## One last thing
 
-<Callout kind="tip" title="Small tip">
-  Kinds are `note` (default), `tip` and `unfinished`.
-</Callout>
+If something here makes you curious, challenges an assumption, teaches you something, or sends you down a rabbit hole of your own, then I'm glad you stopped by.
 
-### Images
-
-Put images in `public/blog/<post-name>/` and use `<Figure>` so they're resized for each screen:
-
-```mdx
-<Figure
-  src="/blog/on-patience/desk.webp"
-  alt="What's actually in the picture"
-  width={1600}
-  height={900}
-  caption="Optional caption."
-/>
-```
-
-A cover image goes in the frontmatter as `cover: { src: /blog/on-patience/cover.webp, alt: "…", width: 1600, height: 900 }`.
-
-### Code
-
-Code blocks are highlighted for light and dark mode:
-
-```ts
-export function readingTime(words: number) {
-  return Math.max(1, Math.round(words / 220));
-}
-```
-
-## What happens automatically
-
-- Reading time, the table of contents (for posts with three or more sections), and related posts.
-- A share image with the title, plus SEO and social-card tags.
-- The sitemap, the RSS feed at `/blogs/rss.xml`, the archive search, and the ⌘K palette.
-
-## Publishing checklist
-
-1. Remove `draft: true`.
-2. Check the post in `npm run dev`.
-3. Commit and push.
-
-[^1]: Footnotes collect at the bottom like this one.
+There's always something more to learn.
