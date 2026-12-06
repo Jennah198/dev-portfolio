@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 
 const SEEN = "nw-visit-counted";
+/** Highest total shown this session: Sanity's CDN can lag a minute or two behind a new visit. */
+const LAST = "nw-visit-total";
 
 /**
  * "1,234 visits": every visit counts, new and returning visitors alike. A visit is one
@@ -25,7 +27,12 @@ export function VisitorCount() {
       .then((res) => res.json() as Promise<{ visitors: number | null }>)
       .then(({ visitors }) => {
         if (typeof visitors !== "number") return;
-        setCount(visitors);
+        let total = visitors;
+        try {
+          total = Math.max(visitors, Number(sessionStorage.getItem(LAST)) || 0);
+          sessionStorage.setItem(LAST, String(total));
+        } catch {}
+        setCount(total);
         if (shouldCount) {
           try {
             sessionStorage.setItem(SEEN, "1");
