@@ -284,50 +284,6 @@ export const caseStudies: CaseStudy[] = [
     },
   },
   {
-    slug: "hmsa-website",
-    title: "HMSA Website",
-    summary: "A community platform that helps the Hira Muslim Students Association share its activities and resources.",
-    description:
-      "A digital platform for the Hira Muslim Student Association built to strengthen communication, community engagement, and access to organizational resources. The website provides information about HMSA, its activities, initiatives, and community programs through a responsive modern interface.",
-    images: [
-      { src: "/work/hmsa/home.webp", width: 1600, height: 754, alt: "Hira Muslim Students Association home page" },
-      { src: "/work/hmsa/about.webp", width: 1600, height: 788, alt: "HMSA about us section" },
-      { src: "/work/hmsa/programs.webp", width: 1600, height: 787, alt: "HMSA programs and initiatives", focus: "center" },
-      { src: "/work/hmsa/membership.webp", width: 1600, height: 789, alt: "Three steps to join the community", focus: "center" },
-      { src: "/work/hmsa/graduation.webp", width: 1600, height: 788, alt: "HMSA graduation ceremony event page" },
-    ],
-    role: "Lead Developer and Technical Team Leader",
-    context: "Hira Muslim Students Association",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
-    links: [
-      { label: "Live site", href: "https://hira-muslim-students-association.vercel.app/", kind: "live" },
-      { label: "Source", href: "https://github.com/Jennah198/hira-portfolio", kind: "code" },
-    ],
-    sections: {
-      problem: ["HMSA needed a central place to strengthen communication and community engagement, and to give members access to organizational resources."],
-      role: [
-        "I led the technical development of the HMSA digital platform, owning its technical direction and frontend development and coordinating the development team.",
-        "- Planned and implemented the website architecture.",
-        "- Developed responsive interfaces using Next.js and TypeScript.",
-        "- Integrated Supabase for backend services.",
-        "- Structured the website around organizational information, programs, initiatives, events and membership.",
-        "- Coordinated technical development and kept the implementation on direction.",
-      ],
-      architecture: [
-        "Built with Next.js and TypeScript, using Tailwind CSS for styling and Supabase for backend services.",
-        "The architecture separates the presentation layer from backend services, with the frontend talking to Supabase for data operations.",
-        "The platform is structured to support organizational content, community programs, events and membership information.",
-      ],
-      challenges: [
-        "Bringing many different organizational activities into one platform while keeping the interface easy to navigate was the key challenge.",
-        "I addressed it with reusable components, structured content sections and consistent navigation patterns. The architecture also lets the platform grow as the association adds new programs and resources.",
-      ],
-      outcome: [
-        "Developed and deployed a centralized digital platform for the Hira Muslim Students Association, giving it an online presence for its activities, programs, events, organizational information and community engagement.",
-      ],
-    },
-  },
-  {
     slug: "habesha-harvest",
     title: "Habesha Harvest",
     summary: "A marketing site for an injera export business that turns overseas restaurants and stores into quote requests.",
@@ -427,6 +383,7 @@ export const caseStudies: CaseStudy[] = [
 export type MiniProject = { name: string; href: string };
 
 export const moreProjects: MiniProject[] = [
+  { name: "HMSA Website", href: "https://github.com/Jennah198/hira-portfolio" },
   { name: "Womens Safety System", href: "https://github.com/Jennah198/womens-safety-system" },
   { name: "MotivateMe Bot", href: "https://github.com/Jennah198/motivate-me-bot" },
   { name: "Block Chain", href: "https://github.com/Jennah198/block-chain" },
