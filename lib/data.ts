@@ -12,7 +12,7 @@ export const isTodo = (value: string | undefined | null) =>
   !value || value.startsWith(TODO_PREFIX);
 
 export const site = {
-  url: "https://neziraworkuu.vercel.app",
+  url: "https://nezira.work",
   name: "Nezira Worku",
   shortName: "Nezira W.",
   role: "Software Engineer · Product Builder",
