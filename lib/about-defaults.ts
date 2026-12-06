@@ -15,17 +15,13 @@ export const aboutDefaults = {
       title: "Who I am",
       paragraphs: [
         "I'm Nezira, a Software Engineering student, product builder, and an endlessly curious person based in Addis Ababa, Ethiopia.",
-        "I enjoy building things, exploring ideas, asking questions, and occasionally going down research rabbit holes I never planned to enter. My interests stretch across technology, entrepreneurship, business, history, philosophy, human behaviour, and faith. I find it fascinating how seemingly unrelated things connect and how much there is to understand about the world.",
-        "I'm someone who likes doing hard things, figuring things out along the way, and learning through experience. I have more ideas than I can probably keep up with, more interests than I can fit into a single introduction, and a genuine appreciation for people who think deeply and see the world differently.",
-        "I'm still figuring out many things, and I think that's part of the fun.",
-        "This notebook is one way of keeping track of that journey.",
+        "I enjoy building things, asking questions, and going down research rabbit holes across technology, business, history, philosophy, human behaviour, and faith. I'm still figuring out many things, and I think that's part of the fun.",
       ],
     },
     {
       title: "Why I started writing",
       paragraphs: [
-        "I've always had more interests, questions, and ideas than I know what to do with. I find myself exploring different subjects, going down unexpected research rabbit holes, learning new things, and making connections between ideas that seem completely unrelated. But a lot of those thoughts and discoveries eventually get lost in the busyness of everyday life.",
-        "I wanted a place to keep them. Somewhere I could document what I'm learning, preserve experiences, develop my thoughts, and occasionally look back at how much I've changed. This notebook is my little attempt to make those moments last a little longer.",
+        "I've always had more interests, questions, and ideas than I know what to do with, and a lot of them get lost in the busyness of everyday life. This notebook is my little attempt to keep them: to document what I'm learning, develop my thoughts, and look back at how much I've changed.",
       ],
     },
   ] satisfies AboutSection[],
