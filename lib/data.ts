@@ -374,6 +374,54 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
   },
+  {
+    slug: "gasha",
+    title: "Gasha",
+    summary: "A digital-abuse analysis and support app for women in Ethiopia, disguised as a calculator.",
+    description:
+      "Gasha (ጋሻ, \"shield\") helps women recognise and document digital abuse. It reads an exported Telegram or WhatsApp chat on the device, explains concerning patterns with links to the exact messages, keeps evidence in an encrypted vault, and points to verified legal information and support. It opens as a working calculator, is Amharic-first with Afaan Oromo and English, and needs no account.",
+    images: [
+      { src: "/work/gasha/home.webp", width: 1440, height: 900, alt: "Gasha home: understand what's happening in your messages" },
+      { src: "/work/gasha/analysis.webp", width: 1440, height: 900, alt: "Chat analysis with a timeline and evidence-linked findings" },
+      { src: "/work/gasha/calculator.webp", width: 1440, height: 900, alt: "The calculator disguise asking to create a passcode", focus: "center" },
+      { src: "/work/gasha/learn.webp", width: 1440, height: 900, alt: "Learn & know your rights: Ethiopian law word for word" },
+      { src: "/work/gasha/community.webp", width: 1440, height: 900, alt: "Pseudonymous, moderated community" },
+    ],
+    role: "Full-Stack & AI Developer",
+    context: "BRUH-Enat Women's Tech Innovation Hackathon 2026 · team femAura",
+    stack: ["Next.js", "TypeScript", "Claude API", "Zod", "Tesseract.js", "Leaflet"],
+    links: [
+      { label: "Live app", href: "https://gasha-beta.vercel.app", kind: "live" },
+      { label: "Source", href: "https://github.com/Jennah198/gasha-app", kind: "code" },
+    ],
+    sections: {
+      problem: [
+        "Women facing digital abuse often can't tell whether what they're seeing is a pattern, don't know what Ethiopian law says about it, and can't safely keep evidence on a phone someone else may check. Most tools are in English and ask for an account.",
+      ],
+      role: [
+        "I built Gasha for the BRUH-Enat Women's Tech Innovation Hackathon 2026 with team femAura, writing the app end to end: the interface, the analysis pipeline, the AI features and the privacy design.",
+        "- Wrote Telegram and WhatsApp export parsers, plus on-device OCR (Tesseract) to analyse chat screenshots.",
+        "- Built the analysis pipeline: AI labels from Claude with a Zod-enforced schema, an on-device rules fallback, and deterministic time-pattern rules.",
+        "- Made a synthetic, labelled chat corpus and an evaluation script to score the pipeline.",
+        "- Built the calculator disguise with a passcode typed on the keypad, and a quick exit.",
+        "- Built the encrypted evidence vault for findings, notes, screenshots, voice notes and documents, with PDF and Word reports.",
+        "- Built the safety companion, which answers only from a verified library of Ethiopian law, UN guidance and services, with citations.",
+        "- Added a moderated community, a link checker, a support map, read-aloud, Ethiopian calendar dates and Afaan Oromo.",
+      ],
+      architecture: [
+        "One Next.js app in TypeScript. Chat files are parsed and redacted in the browser, and the API routes are stateless and log no content.",
+        "Claude labels messages through a Zod-checked JSON schema. Patterns over time are counted by code, so every finding is reproducible and links back to its messages. Without an AI key it falls back to the on-device rules engine.",
+        "The vault uses WebCrypto (AES-256-GCM) in IndexedDB, and the passcode is kept only as a salted PBKDF2 hash. The support map uses Leaflet with OpenStreetMap.",
+      ],
+      challenges: [
+        "The hardest part was being useful without putting anyone at risk: the app must look harmless on a shared phone, keep chats off the server, and never overstate what it found.",
+        "The calculator disguise, quick exit and neutral title handle the first. On-device parsing and an encrypted local vault handle the second. Findings are shown as signals with confidence levels and the exact messages behind them, never as a verdict or a risk score.",
+      ],
+      outcome: [
+        "A working prototype, live at gasha-beta.vercel.app, in Amharic, Afaan Oromo and English. It analyses Telegram, WhatsApp and screenshot chats, keeps evidence encrypted on the device, and connects women to verified legal information and support.",
+      ],
+    },
+  },
 ];
 
 export type MiniProject = { name: string; href: string };
