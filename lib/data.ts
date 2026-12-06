@@ -284,12 +284,101 @@ export const caseStudies: CaseStudy[] = [
       ],
     },
   },
+  {
+    slug: "hidl",
+    title: "hidl",
+    summary: "A private journal for letters to your future self, countdowns to what matters, and a photo a day.",
+    description:
+      "hidl is a small, private journal. You write letters that stay sealed until the day you choose, count down to exams, birthdays and trips, and fill a calendar with a photo or a short video each day. It installs on a phone as an app and comes with an Android companion for home-screen widgets.",
+    images: [
+      { src: "/work/hidl/welcome.webp", width: 1440, height: 900, alt: "hidl landing page" },
+      { src: "/work/hidl/dashboard.webp", width: 1440, height: 900, alt: "Today: greeting, photo streak and upcoming countdowns" },
+      { src: "/work/hidl/calendar.webp", width: 1440, height: 900, alt: "Photo calendar for a month" },
+      { src: "/work/hidl/countdown.webp", width: 1440, height: 900, alt: "Countdowns of different kinds" },
+      { src: "/work/hidl/memories.webp", width: 1440, height: 900, alt: "Memories: past days as islands of photos in a sky", focus: "center" },
+    ],
+    role: "Co-founder & Full-Stack Developer",
+    context: "Built with Fetehadin Negash",
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS", "Docker"],
+    links: [{ label: "Live app", href: "https://hidl.fetehadin.com", kind: "live" }],
+    sections: {
+      problem: [
+        "Journals, countdown apps and photo-a-day apps usually live in separate places, and none of them lets you write something today that you can only read later. hidl brings the three together in one private space that is built to keep things sealed until their time.",
+      ],
+      role: [
+        "I co-founded hidl with Fetehadin Negash and built features across the whole app, from the interface to the database rules behind it.",
+        "- Generalized a single exam countdown into any number of countdowns, and added a token-authenticated feed for home-screen widgets.",
+        "- Built the photo calendar: any number of photos per day, multi-select and drag-and-drop, and short videos up to 5 MB.",
+        "- Added end-to-end encryption for letter text, and letting a sealed letter's date move earlier or later.",
+        "- Showed dates in the Ethiopian calendar throughout the app.",
+        "- Made the app installable as a PWA, with an offline page, security headers and faster pages on phones.",
+        "- Added sign-in security: cross-device magic links, Google sign-in, a Cloudflare Turnstile CAPTCHA and account deletion.",
+        "- Built the admin panel, in-app feedback, profiles, a photo-streak leaderboard and an optional app lock.",
+        "- Designed the landing page, install help, the Hidi mascot menu and the build-your-own buddy avatar.",
+      ],
+      architecture: [
+        "A Next.js 16 App Router app in TypeScript and Tailwind CSS, with Supabase for authentication and PostgreSQL.",
+        "The hard rules live in the database rather than in the app: a letter's text can only be read through a database function that checks the opening date against the database's own clock, and triggers stop sealed letters from being edited.",
+        "Photos and videos are kept in private S3-compatible storage. The app runs in Docker behind Caddy on a VPS, deployed by GitHub Actions on every merge, with nightly encrypted backups.",
+      ],
+      challenges: [
+        "The hardest part was keeping a letter truly sealed. Hiding it in the interface isn't enough, because a bug or a direct API call could still reveal it early.",
+        "We moved the rule into PostgreSQL, so the body column can't be selected at all and only a date-checking function can return it, and we encrypted the text so even someone holding the database can't read it.",
+      ],
+      outcome: [
+        "hidl is live at hidl.fetehadin.com as an installable app with sealed letters, countdowns, a photo calendar, memories, a leaderboard and an Android companion for widgets.",
+      ],
+    },
+  },
+  {
+    slug: "voxlace",
+    title: "Voxlace",
+    summary: "An AI writing tool that drafts X, LinkedIn and Telegram posts in your own voice, and posts only what you approve.",
+    description:
+      "Voxlace learns how you write from your own past posts, then turns one line about your day into drafts for X, LinkedIn and Telegram that sound like you. You edit by chat, schedule on a calendar and approve every post; nothing goes out without you.",
+    images: [
+      { src: "/work/voxlace/home.webp", width: 1440, height: 900, alt: "Voxlace home page: drafts in your voice, you approve every post" },
+      { src: "/work/voxlace/how-it-works.webp", width: 1440, height: 900, alt: "How it works in three steps, and where posts go", focus: "center" },
+      { src: "/work/voxlace/try.webp", width: 1440, height: 900, alt: "Try Voxlace without an account", focus: "center" },
+      { src: "/work/voxlace/calendar-week.webp", width: 1280, height: 800, alt: "Week calendar with posts due and missed" },
+      { src: "/work/voxlace/calendar-month.webp", width: 1280, height: 800, alt: "Month calendar of scheduled posts" },
+    ],
+    role: "Co-founder & Frontend Developer",
+    context: "Built with Fetehadin Negash",
+    stack: ["React", "TypeScript", "Tailwind CSS", "FastAPI", "PostgreSQL", "Gemini"],
+    links: [
+      { label: "Live site", href: "https://voxlace.fetehadin.com", kind: "live" },
+      { label: "Source", href: "https://github.com/fetehadin/post-generator", kind: "code" },
+    ],
+    sections: {
+      problem: [
+        "Builders ship every day but rarely post about it, and when they do, AI writing tools make them sound like everyone else. Each platform also wants a different shape of post.",
+      ],
+      role: [
+        "I co-founded Voxlace with Fetehadin Negash and focused on the frontend: how the product looks and feels in the React app.",
+        "- Gave the app its ChatGPT-style look in both light and dark mode.",
+        "- Redesigned the workspace, the sidebar and the notification center, with colour used only to carry meaning.",
+        "- Fixed the brand favicon so the black-and-white mark shows everywhere.",
+      ],
+      architecture: [
+        "A React, Vite and TypeScript frontend with TanStack Query and Tailwind CSS, talking to a FastAPI backend.",
+        "Posts live in PostgreSQL with pgvector. At draft time Voxlace finds your most similar past posts and gives them to Gemini as examples (retrieval-augmented generation), so no model is ever trained on your writing.",
+        "Row-level security keeps each user's data separate. Everything runs in Docker behind Caddy on one VPS, deployed on every merge.",
+      ],
+      challenges: [
+        "An AI tool has to feel trustworthy: people need to see what was generated, what is approved and what is about to go out.",
+        "The redesign answers that with a calm, familiar chat layout and colour that only appears when it means something, such as a post that is due or missed.",
+      ],
+      outcome: [
+        "Voxlace is live at voxlace.fetehadin.com, where anyone can try it as a guest or create an account, import their posts and get drafts for X, LinkedIn and Telegram in their own voice.",
+      ],
+    },
+  },
 ];
 
 export type MiniProject = { name: string; href: string };
 
 export const moreProjects: MiniProject[] = [
-  { name: "hidl", href: "https://github.com/fetehadin/hidl" },
   { name: "Womens Safety System", href: "https://github.com/Jennah198/womens-safety-system" },
   { name: "MotivateMe Bot", href: "https://github.com/Jennah198/motivate-me-bot" },
   { name: "Block Chain", href: "https://github.com/Jennah198/block-chain" },
