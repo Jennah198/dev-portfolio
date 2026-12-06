@@ -58,7 +58,7 @@ export function TagLinks({ tags, className }: { tags: string[]; className?: stri
       {tags.map((tag) => (
         <li key={tag}>
           <Link
-            href={`${blog.path}/archive?tag=${encodeURIComponent(tag)}`}
+            href={`${blog.path}/topics?tag=${encodeURIComponent(tag)}`}
             className="text-muted-foreground transition-colors hover:text-accent-text"
           >
             #{tag}

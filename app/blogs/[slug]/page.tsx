@@ -78,7 +78,7 @@ export default async function PostPage({ params }: PageProps<"/blogs/[slug]">) {
 
       <article id="article" data-reading className="mx-auto max-w-6xl px-4 pb-20 pt-32 sm:px-6 sm:pt-40 lg:px-8">
         <header className="mx-auto max-w-3xl">
-          <Link href={`${blog.path}/archive`} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground" data-print-hide>
+          <Link href={blog.path} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground" data-print-hide>
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All writing
           </Link>
           <PostByline className="mt-10" date={post.date} readingMinutes={post.readingMinutes} format={post.format} />
@@ -96,7 +96,7 @@ export default async function PostPage({ params }: PageProps<"/blogs/[slug]">) {
                 NW
               </span>
               <span>
-                <Link href={`${blog.path}/about`} className="text-foreground hover:text-accent-text">{site.name}</Link>
+                <Link href={blog.path} className="text-foreground hover:text-accent-text">{site.name}</Link>
                 {post.updated && post.updated !== post.date && (
                   <span className="block font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                     Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>

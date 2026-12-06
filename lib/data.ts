@@ -155,7 +155,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Sadam Hussein Law Office",
     summary: "A professional digital presence for a law office: services, expertise and contact in one clean site.",
     description:
-      "A modern frontend website designed for Sadam Hussien Law Office to establish a professional digital presence. The interface presents legal services, company information, expertise, and contact details through a clean and responsive user experience.",
+      "A modern frontend website designed for Sadam Hussein Law Office to establish a professional digital presence. The interface presents legal services, company information, expertise, and contact details through a clean and responsive user experience.",
     images: [
       { src: "/work/shlo/home.webp", width: 1600, height: 781, alt: "Sadam Hussein Law Office home page hero" },
       { src: "/work/shlo/services.webp", width: 1600, height: 792, alt: "Comprehensive legal services section" },

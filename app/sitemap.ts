@@ -24,7 +24,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),
-    { url: `${blogUrl}/archive`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
     { url: `${blogUrl}/topics`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     ...topics.map((t) => ({
       url: `${blogUrl}/topics/${t.slug}`,
@@ -32,7 +31,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.4,
     })),
-    { url: `${blogUrl}/about`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
     { url: `${blogUrl}/subscribe`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${site.url}/cv.md`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
   ];

@@ -1,9 +1,8 @@
 /**
- * The About page in Nezira's words. The live page reads the "About page" document in
- * the Studio; this copy is what it was seeded with, and what shows if Sanity is unreachable.
+ * The blog front page's introduction in Nezira's words. The live page reads the
+ * "Blog intro & about" document in the Studio; this copy is what it was seeded with,
+ * and what shows if Sanity is unreachable.
  */
-import { blog } from "@/lib/blog-config";
-
 export type AboutSection = { title: string; paragraphs: string[] };
 
 export const aboutDefaults = {
@@ -27,22 +26,6 @@ export const aboutDefaults = {
       paragraphs: [
         "I've always had more interests, questions, and ideas than I know what to do with. I find myself exploring different subjects, going down unexpected research rabbit holes, learning new things, and making connections between ideas that seem completely unrelated. But a lot of those thoughts and discoveries eventually get lost in the busyness of everyday life.",
         "I wanted a place to keep them. Somewhere I could document what I'm learning, preserve experiences, develop my thoughts, and occasionally look back at how much I've changed. This notebook is my little attempt to make those moments last a little longer.",
-      ],
-    },
-    {
-      title: "What to expect",
-      paragraphs: [
-        "This isn't a conventional tech blog. Some posts start with an observation, a question, an experience or a random thought. Some connect ideas from very different places. Some are tutorials, some are opinions, some are reflections, and some are short notes about something I haven't completely figured out yet.",
-        "Expect honesty, curiosity, and the occasional joke.",
-      ],
-    },
-    {
-      title: "Why it matters to me",
-      paragraphs: [
-        blog.principle,
-        "I believe there is value in documenting the things we experience, learn, and think about, even when they seem small or insignificant at the time. Our perspectives change, our interests evolve, and sometimes we forget the questions we once spent hours trying to answer.",
-        "I want to have something I can look back on years from now and see not only what I knew, but how I thought, what I believed, what I questioned, and how I grew. I also hope that something I write might resonate with someone else, introduce them to a new idea, or encourage them to explore something they hadn't considered before.",
-        "I don't want this notebook to be a collection of perfectly polished conclusions. I want it to capture the process of figuring things out.",
       ],
     },
   ] satisfies AboutSection[],

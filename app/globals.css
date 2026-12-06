@@ -608,7 +608,8 @@ body:has([data-reading]) [data-decorative]:not(.cursor) {
   font-optical-sizing: auto;
   overflow-wrap: break-word;
 }
-.prose-notebook > * + * {
+.prose-notebook > * + *,
+.prose-notebook > section > * + * {
   margin-top: 1.25em;
 }
 .prose-notebook > p:first-of-type::first-letter {

@@ -29,10 +29,8 @@ export function useThemeToggle() {
 }
 
 const blogLinks = [
-  { href: blog.path, label: "Writing" },
-  { href: `${blog.path}/archive`, label: "Archive" },
+  { href: blog.path, label: "Archive" },
   { href: `${blog.path}/topics`, label: "Topics" },
-  { href: `${blog.path}/about`, label: "About" },
 ];
 
 /**
