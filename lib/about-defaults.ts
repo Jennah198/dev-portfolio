@@ -6,8 +6,8 @@
 export type AboutSection = { title: string; paragraphs: string[] };
 
 export const aboutDefaults = {
-  heading: "A notebook that grows with me.",
-  highlight: "grows",
+  heading: "Somewhere between who I am and who I'm becoming.",
+  highlight: "becoming",
   subtitle:
     "A living collection of thoughts, questions, experiences, ideas, and discoveries. A place to document what I'm learning, what I'm building, what I'm questioning, and how my perspective changes along the way.",
   sections: [

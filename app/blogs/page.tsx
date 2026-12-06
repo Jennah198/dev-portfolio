@@ -31,7 +31,7 @@ function Heading({ text, highlight }: { text: string; highlight?: string }) {
   return (
     <>
       {text.slice(0, at)}
-      <em className="text-gradient pr-2">{word}</em>
+      <em className="text-gradient -mr-[0.14em] pr-[0.12em]">{word}</em>
       {text.slice(at + word.length)}
     </>
   );
