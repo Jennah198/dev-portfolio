@@ -1,6 +1,7 @@
 import { ArrowUp, Rss } from "lucide-react";
 import { site, socials } from "@/lib/data";
 import { SocialIcon } from "@/components/icons";
+import { VisitorCount } from "@/components/VisitorCount";
 
 /** Site footer. `rss` adds a feed link (used on the blog). */
 export default function Footer({ rss }: { rss?: string } = {}) {
@@ -9,6 +10,7 @@ export default function Footer({ rss }: { rss?: string } = {}) {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 py-10 sm:flex-row sm:px-6 lg:px-8">
         <p className="text-sm text-muted-foreground">
           © 2026 {site.name} · Crafted with <span className="text-accent-text">love</span>
+          <VisitorCount />
         </p>
         <ul className="no-print flex items-center gap-1">
           {rss && (
