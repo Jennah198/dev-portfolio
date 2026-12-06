@@ -19,7 +19,7 @@ export default defineConfig({
           .items([
             S.documentTypeListItem("post").title("Posts"),
             S.divider(),
-            S.listItem().title("About page").id("about").child(S.document().schemaType("about").documentId("about")),
+            S.listItem().title("Blog intro & about").id("about").child(S.document().schemaType("about").documentId("about")),
             S.listItem()
               .title("Currently exploring")
               .id("exploring")

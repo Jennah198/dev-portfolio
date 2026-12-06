@@ -1,14 +1,14 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { topicOptions } from "./topics";
 
-/** One document: everything on the blog's About page (/blogs/about). */
+/** One document: the introduction on the blog's front page, topic descriptions and the Say hello box. */
 export const about = defineType({
   name: "about",
-  title: "About page",
+  title: "Blog intro & about",
   type: "document",
   groups: [
-    { name: "page", title: "Page", default: true },
-    { name: "topics", title: "What I write about" },
+    { name: "page", title: "Introduction", default: true },
+    { name: "topics", title: "Topics" },
     { name: "contact", title: "Say hello" },
   ],
   fields: [
@@ -32,7 +32,7 @@ export const about = defineType({
       title: "Sections",
       type: "array",
       group: "page",
-      description: "Drag to reorder. Each section has a title and its text.",
+      description: "Shown on the blog's front page, above Currently exploring and the archive. Drag to reorder.",
       of: [
         defineArrayMember({
           type: "object",
@@ -73,7 +73,7 @@ export const about = defineType({
 
     defineField({
       name: "topicsTitle",
-      title: "Section title",
+      title: "Topics page heading",
       type: "string",
       group: "topics",
       initialValue: "What I write about",
@@ -83,7 +83,7 @@ export const about = defineType({
       title: "Topic descriptions",
       type: "array",
       group: "topics",
-      description: "One per topic. These descriptions also appear on the blog home and the Topics pages.",
+      description: "One per topic, shown on the Topics page and each topic's own page.",
       validation: (r) => r.unique(),
       of: [
         defineArrayMember({
@@ -150,5 +150,5 @@ export const about = defineType({
       ],
     }),
   ],
-  preview: { prepare: () => ({ title: "About page" }) },
+  preview: { prepare: () => ({ title: "Blog intro & about" }) },
 });
