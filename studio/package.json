@@ -1,0 +1,19 @@
+{
+  "name": "nezira-notebook-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sanity Studio where Nezira writes the Notebook (nezira.work/blogs).",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@sanity/code-input": "^8.0.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "sanity": "^6.27.0",
+    "styled-components": "^6.7.0"
+  }
+}
