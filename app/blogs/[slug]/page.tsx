@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { blog, formatDate, getNeighbours, getPost, getPosts, getRelated } from "@/lib/blog";
+import { PostBody } from "@/components/blog/PostBody";
 import { site, twitterHandle } from "@/lib/data";
 import { PostByline, TagLinks, TopicLinks } from "@/components/blog/PostMeta";
 import { PostList } from "@/components/blog/PostList";
@@ -12,15 +12,9 @@ import { TableOfContents } from "@/components/blog/TableOfContents";
 import { ShareBar } from "@/components/blog/ShareBar";
 import { RandomPost } from "@/components/blog/RandomPost";
 
-export function generateStaticParams() {
-  return getPosts().map((p) => ({ slug: p.slug }));
-}
-
-export const dynamicParams = false;
-
 export async function generateMetadata({ params }: PageProps<"/blogs/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) return {};
   const url = `${blog.path}/${post.slug}`;
   return {
@@ -28,7 +22,6 @@ export async function generateMetadata({ params }: PageProps<"/blogs/[slug]">): 
     description: post.description,
     keywords: post.tags,
     alternates: { canonical: url },
-    robots: post.draft ? { index: false } : undefined,
     openGraph: {
       type: "article",
       url,
@@ -38,20 +31,26 @@ export async function generateMetadata({ params }: PageProps<"/blogs/[slug]">): 
       modifiedTime: post.updated ?? post.date,
       authors: [site.url],
       tags: post.tags,
-      ...(post.cover ? { images: [{ url: post.cover.src, width: post.cover.width, height: post.cover.height, alt: post.cover.alt }] } : {}),
+      images: post.cover
+        ? [{ url: post.cover.src, width: post.cover.width, height: post.cover.height, alt: post.cover.alt }]
+        : [{ url: `${blog.path}/opengraph-image`, width: 1200, height: 630, alt: post.title }],
     },
-    twitter: { card: "summary_large_image", title: post.title, description: post.description, creator: twitterHandle },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      creator: twitterHandle,
+      images: [post.cover?.src ?? `${blog.path}/opengraph-image`],
+    },
   };
 }
 
 export default async function PostPage({ params }: PageProps<"/blogs/[slug]">) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = await getPost(slug);
   if (!post) notFound();
 
-  const { default: Content } = await import(`@/content/blog/${slug}.mdx`);
-  const { newer, older } = getNeighbours(slug);
-  const related = getRelated(post);
+  const [{ newer, older }, related, all] = await Promise.all([getNeighbours(slug), getRelated(post), getPosts()]);
   const url = `${site.url}${blog.path}/${post.slug}`;
   const showToc = post.toc && post.headings.length > 0;
 
@@ -66,7 +65,7 @@ export default async function PostPage({ params }: PageProps<"/blogs/[slug]">) {
     mainEntityOfPage: url,
     keywords: post.tags.join(", "),
     wordCount: post.words,
-    image: post.cover ? `${site.url}${post.cover.src}` : `${url}/opengraph-image`,
+    image: post.cover?.src ?? `${site.url}${blog.path}/opengraph-image`,
     author: { "@type": "Person", name: site.name, url: site.url },
     publisher: { "@type": "Person", name: site.name, url: site.url },
     isPartOf: { "@type": "Blog", name: `${site.name}'s ${blog.name}`, url: `${site.url}${blog.path}` },
@@ -82,7 +81,7 @@ export default async function PostPage({ params }: PageProps<"/blogs/[slug]">) {
           <Link href={`${blog.path}/archive`} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground" data-print-hide>
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All writing
           </Link>
-          <PostByline className="mt-10" date={post.date} readingMinutes={post.readingMinutes} format={post.format} draft={post.draft} />
+          <PostByline className="mt-10" date={post.date} readingMinutes={post.readingMinutes} format={post.format} />
           <h1 className="mt-5 font-serif text-[clamp(2.4rem,1.6rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.02em] text-foreground">
             {post.title}
           </h1>
@@ -111,13 +110,13 @@ export default async function PostPage({ params }: PageProps<"/blogs/[slug]">) {
 
         {post.cover && (
           <figure className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-lg border border-border">
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element -- Sanity's CDN already resizes the cover */}
+            <img
               src={post.cover.src}
               alt={post.cover.alt}
               width={post.cover.width}
               height={post.cover.height}
-              sizes="(min-width: 896px) 896px, 100vw"
-              priority
+              fetchPriority="high"
               className="h-auto w-full"
             />
           </figure>
@@ -139,14 +138,14 @@ export default async function PostPage({ params }: PageProps<"/blogs/[slug]">) {
               </details>
             )}
             <div className="prose-notebook">
-              <Content />
+              <PostBody value={post.body} />
             </div>
 
             <footer className="mt-16 space-y-6 border-t border-border pt-8" data-print-hide>
               <TagLinks tags={post.tags} />
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <ShareBar url={url} title={post.title} />
-                <RandomPost slugs={getPosts().map((p) => p.slug)} current={post.slug} />
+                <RandomPost slugs={all.map((p) => p.slug)} current={post.slug} />
               </div>
             </footer>
           </div>

@@ -7,13 +7,11 @@ export function PostByline({
   date,
   readingMinutes,
   format,
-  draft,
   className,
 }: {
   date: string;
   readingMinutes: number;
   format?: string;
-  draft?: boolean;
   className?: string;
 }) {
   return (
@@ -27,16 +25,7 @@ export function PostByline({
           <span className="text-lilac-text">{format}</span>
         </>
       )}
-      {draft && <DraftBadge />}
     </p>
-  );
-}
-
-export function DraftBadge() {
-  return (
-    <span className="rounded-md border border-dashed border-lilac bg-lilac-soft px-1.5 py-0.5 text-[10px] text-lilac-text">
-      Draft · dev only
-    </span>
   );
 }
 

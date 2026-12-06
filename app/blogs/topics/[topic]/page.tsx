@@ -2,17 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { blog, getPosts, topicBySlug, topics } from "@/lib/blog";
+import { blog, getPosts, getTopics } from "@/lib/blog";
 import { EmptyShelf, PostList } from "@/components/blog/PostList";
 
-export function generateStaticParams() {
-  return topics.map((t) => ({ topic: t.slug }));
-}
-
-export const dynamicParams = false;
-
 export async function generateMetadata({ params }: PageProps<"/blogs/topics/[topic]">): Promise<Metadata> {
-  const topic = topicBySlug((await params).topic);
+  const { topic: slug } = await params;
+  const topic = (await getTopics()).find((t) => t.slug === slug);
   if (!topic) return {};
   return {
     title: topic.name,
@@ -22,9 +17,11 @@ export async function generateMetadata({ params }: PageProps<"/blogs/topics/[top
 }
 
 export default async function TopicPage({ params }: PageProps<"/blogs/topics/[topic]">) {
-  const topic = topicBySlug((await params).topic);
+  const { topic: slug } = await params;
+  const topics = await getTopics();
+  const topic = topics.find((t) => t.slug === slug);
   if (!topic) notFound();
-  const posts = getPosts().filter((p) => p.topics.includes(topic.slug));
+  const posts = (await getPosts()).filter((p) => p.topics.includes(topic.slug));
   const others = topics.filter((t) => t.slug !== topic.slug);
 
   return (

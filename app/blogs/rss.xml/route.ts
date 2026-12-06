@@ -1,14 +1,14 @@
 import { blog, getPosts, topicBySlug } from "@/lib/blog";
 import { site } from "@/lib/data";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export function GET() {
+export async function GET() {
   const home = `${site.url}${blog.path}`;
-  const items = getPosts()
+  const items = (await getPosts())
     .slice(0, 50)
     .map((p) => {
       const url = `${home}/${p.slug}`;

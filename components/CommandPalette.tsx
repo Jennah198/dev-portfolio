@@ -28,7 +28,10 @@ const isTyping = (el: EventTarget | null) =>
 
 export type PalettePost = { slug: string; title: string; keywords: string };
 
-export default function CommandPalette({ posts = [] }: { posts?: PalettePost[] }) {
+export default function CommandPalette() {
+  // Blog posts load the first time the palette opens (they publish live from Sanity).
+  const [posts, setPosts] = useState<PalettePost[]>([]);
+  const postsRequested = useRef(false);
   const router = useRouter();
   const pathname = usePathname();
   const toggleTheme = useThemeToggle();
@@ -127,6 +130,13 @@ export default function CommandPalette({ posts = [] }: { posts?: PalettePost[] }
   );
 
   function openPalette() {
+    if (!postsRequested.current) {
+      postsRequested.current = true;
+      fetch("/api/blog-index")
+        .then((r) => (r.ok ? r.json() : []))
+        .then((data: PalettePost[]) => setPosts(data))
+        .catch(() => {});
+    }
     help.current?.close();
     setQuery("");
     setSelected(0);

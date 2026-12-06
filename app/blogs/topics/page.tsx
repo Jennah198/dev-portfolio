@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { blog, getAllTags, getPosts, topics } from "@/lib/blog";
+import { blog, getAllTags, getPosts, getTopics } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Topics",
@@ -8,9 +8,8 @@ export const metadata: Metadata = {
   alternates: { canonical: `${blog.path}/topics` },
 };
 
-export default function TopicsPage() {
-  const posts = getPosts();
-  const tags = getAllTags();
+export default async function TopicsPage() {
+  const [posts, tags, topics] = await Promise.all([getPosts(), getAllTags(), getTopics()]);
   return (
     <div className="mx-auto max-w-4xl px-4 pb-28 pt-36 sm:px-6 sm:pt-44">
       <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent-text">Topics</p>

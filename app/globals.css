@@ -714,17 +714,50 @@ body:has([data-reading]) [data-decorative]:not(.cursor) {
   font-size: 0.8rem;
   line-height: 1.7;
 }
-/* rehype-pretty-code: light and dark token colours as CSS variables. */
-.prose-notebook pre code span {
-  color: var(--shiki-light);
+/* sugar-high token colours (components/blog/PostBody.tsx), tuned for both themes. */
+.prose-notebook pre {
+  --sh-class: #6d28d9;
+  --sh-identifier: var(--foreground);
+  --sh-sign: var(--muted-foreground);
+  --sh-property: #1d4ed8;
+  --sh-entity: #0f766e;
+  --sh-jsxliterals: #6d28d9;
+  --sh-string: #067647;
+  --sh-keyword: var(--primary-600);
+  --sh-comment: color-mix(in srgb, var(--muted-foreground) 80%, transparent);
 }
-.dark .prose-notebook pre code span {
-  color: var(--shiki-dark);
+.dark .prose-notebook pre {
+  --sh-class: #c4b5fd;
+  --sh-property: #93c5fd;
+  --sh-entity: #5eead4;
+  --sh-jsxliterals: #c4b5fd;
+  --sh-string: #86efac;
+  --sh-keyword: var(--primary-300);
+}
+.prose-notebook .code-block {
+  margin-block: 1.5em;
+}
+.prose-notebook .code-block pre {
+  margin: 0;
+}
+.code-filename {
+  margin: 0 0 -1px !important;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  width: fit-content;
+  font-family: var(--font-mono) !important;
+  font-size: 0.75rem !important;
+  text-align: left !important;
+}
+.code-filename + pre {
+  border-top-left-radius: 0;
 }
 .prose-notebook figure {
   margin-block: 2em;
 }
-.prose-notebook :is(figure img, p > img) {
+.prose-notebook figure img {
   width: 100%;
   height: auto;
   border: 1px solid var(--border);

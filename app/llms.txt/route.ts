@@ -2,9 +2,9 @@ import { caseStudies, site } from "@/lib/data";
 import { cvMarkdown } from "@/lib/cv";
 import { blog, getPosts } from "@/lib/blog";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
-export function GET() {
+export async function GET() {
   const body = [
     `# ${site.name}`,
     "",
@@ -16,9 +16,7 @@ export function GET() {
     ...caseStudies.map((c) => `- [${c.title} case study](${site.url}/work/${c.slug}): ${c.summary}`),
     `- [Plain-text CV](${site.url}/cv.md)`,
     `- [${blog.name} (blog)](${site.url}${blog.path}): ${blog.tagline} RSS: ${site.url}${blog.path}/rss.xml`,
-    ...getPosts()
-      .filter((p) => !p.draft)
-      .map((p) => `  - [${p.title}](${site.url}${blog.path}/${p.slug}) (${p.date}): ${p.description}`),
+    ...(await getPosts()).map((p) => `  - [${p.title}](${site.url}${blog.path}/${p.slug}) (${p.date}): ${p.description}`),
     "",
     "---",
     "",

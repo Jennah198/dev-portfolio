@@ -6,6 +6,9 @@ import { blog } from "@/lib/blog";
 import { site } from "@/lib/data";
 
 // A text serif for long-form reading; headings keep the portfolio's Instrument Serif.
+// Posts come from Sanity on each request, so a Publish shows up without a redeploy.
+export const dynamic = "force-dynamic";
+
 const reading = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],

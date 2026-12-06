@@ -2,9 +2,12 @@ import type { MetadataRoute } from "next";
 import { caseStudies, site } from "@/lib/data";
 import { blog, getPosts, topics } from "@/lib/blog";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Lists live posts, so it is built per request like the blog.
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const posts = getPosts().filter((p) => !p.draft);
+  const posts = await getPosts();
   const blogUrl = `${site.url}${blog.path}`;
   return [
     { url: site.url, lastModified: now, changeFrequency: "monthly", priority: 1 },

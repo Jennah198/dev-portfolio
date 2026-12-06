@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Rss } from "lucide-react";
-import { blog, getPosts, nowExploring, topics } from "@/lib/blog";
+import { blog, getExploring, getPosts, getTopics, nowExploring } from "@/lib/blog";
 import { site, socials } from "@/lib/data";
 import { SocialIcon } from "@/components/icons";
 import { Reveal } from "@/components/motion/Reveal";
@@ -47,8 +47,8 @@ function SectionHead({
   );
 }
 
-export default function BlogHome() {
-  const posts = getPosts();
+export default async function BlogHome() {
+  const [posts, exploring, topics] = await Promise.all([getPosts(), getExploring(nowExploring), getTopics()]);
   const featured = posts.find((p) => p.featured) ?? posts[0];
   const latest = posts.filter((p) => p !== featured).slice(0, 6);
   const pinned = posts.filter((p) => p.pinned && p !== featured).slice(0, 3);
@@ -102,7 +102,7 @@ export default function BlogHome() {
               <SectionHead id="featured-label" eyebrow={featured.featured ? "Featured" : "Latest"} />
               <Reveal as="article" className="grid gap-8 border-t border-border pt-10 md:grid-cols-[1fr_16rem]">
                 <div>
-                  <PostByline date={featured.date} readingMinutes={featured.readingMinutes} format={featured.format} draft={featured.draft} />
+                  <PostByline date={featured.date} readingMinutes={featured.readingMinutes} format={featured.format} />
                   <h2 id="featured" className="mt-4 font-serif text-h2 tracking-tight">
                     <Link href={`${blog.path}/${featured.slug}`} className="transition-colors hover:text-accent-text">
                       {featured.title}
@@ -182,7 +182,7 @@ export default function BlogHome() {
             intro="A small snapshot of what's occupying my mind beyond the articles published here. This section changes as my interests, projects, and curiosities evolve."
           />
           <dl className="grid border-t border-border sm:grid-cols-2">
-            {nowExploring.map((n) => (
+            {exploring.map((n) => (
               <div key={n.label} className="border-b border-border py-5 sm:odd:pr-8 sm:even:border-l sm:even:pl-8">
                 <dt className="font-mono text-xs uppercase tracking-wider text-accent-text">{n.label}</dt>
                 <dd className="mt-2 font-reading text-[1.05rem] leading-relaxed text-foreground">{n.value}</dd>

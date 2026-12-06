@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: `${blog.path}/archive` },
 };
 
-export default function ArchivePage() {
-  const posts = getSummaries();
+export default async function ArchivePage() {
+  const [posts, tags] = await Promise.all([getSummaries(), getAllTags()]);
   return (
     <div className="mx-auto max-w-4xl px-4 pb-28 pt-36 sm:px-6 sm:pt-44">
       <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent-text">Archive</p>
@@ -24,7 +24,7 @@ export default function ArchivePage() {
           <EmptyShelf>Nothing published yet. The archive fills up as the notebook does.</EmptyShelf>
         ) : (
           <Suspense>
-            <ArchiveBrowser posts={posts} tags={getAllTags()} />
+            <ArchiveBrowser posts={posts} tags={tags} />
           </Suspense>
         )}
       </div>

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { PostMeta } from "@/lib/blog";
 import { blog, formatDate, topicBySlug } from "@/lib/blog-config";
-import { DraftBadge } from "@/components/blog/PostMeta";
 
 /**
  * Posts as an editorial list: date in the margin, title, one line of description.
@@ -20,7 +19,7 @@ export function PostList({ posts, showYear = true }: { posts: PostMeta[]; showYe
   );
 }
 
-export function PostRow({ post, showYear = true }: { post: Pick<PostMeta, "slug" | "title" | "description" | "date" | "topics" | "readingMinutes" | "format" | "draft">; showYear?: boolean }) {
+export function PostRow({ post, showYear = true }: { post: Pick<PostMeta, "slug" | "title" | "description" | "date" | "topics" | "readingMinutes" | "format">; showYear?: boolean }) {
   const topic = post.topics[0] ? topicBySlug(post.topics[0]) : undefined;
   return (
     <Link
@@ -45,7 +44,6 @@ export function PostRow({ post, showYear = true }: { post: Pick<PostMeta, "slug"
               <span>{post.format}</span>
             </>
           )}
-          {post.draft && <DraftBadge />}
         </span>
       </span>
       <ArrowUpRight

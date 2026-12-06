@@ -1,4 +1,4 @@
-import { Mail, Phone } from "lucide-react";
+import { Globe, Mail, Phone } from "lucide-react";
 import type { Social } from "@/lib/data";
 
 type IconProps = { className?: string };
@@ -35,7 +35,7 @@ export function XIcon({ className = "h-5 w-5" }: IconProps) {
   );
 }
 
-export function SocialIcon({ icon, className }: { icon: Social["icon"]; className?: string }) {
+export function SocialIcon({ icon, className }: { icon: Social["icon"] | "web"; className?: string }) {
   switch (icon) {
     case "github":
       return <GithubIcon className={className} />;
@@ -49,5 +49,7 @@ export function SocialIcon({ icon, className }: { icon: Social["icon"]; classNam
       return <Mail aria-hidden="true" className={className ?? "h-5 w-5"} />;
     case "phone":
       return <Phone aria-hidden="true" className={className ?? "h-5 w-5"} />;
+    case "web":
+      return <Globe aria-hidden="true" className={className ?? "h-5 w-5"} />;
   }
 }

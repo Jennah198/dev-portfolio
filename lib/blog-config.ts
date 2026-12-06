@@ -1,5 +1,16 @@
 /** Blog settings and topics. No filesystem access, so client components can import this. */
 
+/**
+ * The Sanity project the blog reads from. These are public identifiers (not secrets):
+ * anyone can read published posts, only Nezira can write them in the Studio.
+ */
+export const sanity = {
+  projectId: "qdjkynva",
+  dataset: "production",
+  apiVersion: "2025-02-19",
+  studioUrl: "https://nezira-notebook.sanity.studio",
+} as const;
+
 export const blog = {
   name: "Notebook",
   path: "/blogs",
@@ -53,7 +64,7 @@ export const topics: Topic[] = [
 
 export const topicBySlug = (slug: string) => topics.find((t) => t.slug === slug);
 
-/** "Currently exploring" on the blog home. Replace a value with the specific book, skill or idea when you like. */
+/** "Currently exploring" defaults, shown until the "Currently exploring" document is filled in the Studio. */
 export const nowExploring: { label: string; value: string }[] = [
   { label: "Reading", value: "Books, articles, and other things I'm currently spending time with." },
   { label: "Learning", value: "Skills, subjects, and concepts I'm trying to understand or get better at." },
